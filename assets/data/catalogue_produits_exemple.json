@@ -1,0 +1,20 @@
+{
+  "produits": [
+    {
+      "code": "POULET-ENTIER",
+      "nom": "Poulet entier",
+      "categorie": "Volaille",
+      "format_carton_kg": 15,
+      "prix_vente_kg": 2500,
+      "seuil_alerte_kg": 20
+    },
+    {
+      "code": "CUISSE-POULET",
+      "nom": "Cuisses de poulet",
+      "categorie": "Volaille",
+      "format_carton_kg": 10,
+      "prix_vente_kg": 2300,
+      "seuil_alerte_kg": 15
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CADisableMinimumFrameDurationOnPhone</key>
+  <true/>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>$(DEVELOPMENT_LANGUAGE)</string>
+  <key>CFBundleDisplayName</key>
+  <string>ColdRoom ERP Pro</string>
+  <key>CFBundleExecutable</key>
+  <string>$(EXECUTABLE_NAME)</string>
+  <key>CFBundleIdentifier</key>
+  <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>coldroom_erp_pro</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>$(FLUTTER_BUILD_NAME)</string>
+  <key>CFBundleSignature</key>
+  <string>????</string>
+  <key>CFBundleVersion</key>
+  <string>$(FLUTTER_BUILD_NUMBER)</string>
+  <key>LSRequiresIPhoneOS</key>
+  <true/>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>ColdRoom ERP Pro utilise le Bluetooth uniquement pour rechercher et connecter une imprimante thermique configurée par l’utilisateur.</string>
+  <key>NSBluetoothPeripheralUsageDescription</key>
+  <string>ColdRoom ERP Pro utilise le Bluetooth pour communiquer avec une imprimante thermique.</string>
+  <key>NSCameraUsageDescription</key>
+  <string>La caméra permet de prendre une photo destinée aux produits et aux justificatifs de l’application.</string>
+  <key>NSFaceIDUsageDescription</key>
+  <string>Face ID permet de sécuriser l’accès local à ColdRoom ERP Pro.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Le réseau local permet de communiquer avec une imprimante thermique configurée par adresse IP.</string>
+  <key>NSPhotoLibraryAddUsageDescription</key>
+  <string>ColdRoom ERP Pro peut enregistrer les documents exportés et les images générées dans votre photothèque lorsque vous le demandez.</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>La photothèque permet de sélectionner une image destinée aux produits et aux justificatifs.</string>
+  <key>UIApplicationSupportsIndirectInputEvents</key>
+  <true/>
+  <key>UILaunchStoryboardName</key>
+  <string>LaunchScreen</string>
+  <key>UIMainStoryboardFile</key>
+  <string>Main</string>
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+</dict>
+</plist>

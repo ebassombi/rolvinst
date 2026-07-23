@@ -1,0 +1,142 @@
+name: Quality and platform builds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: '3.44.6'
+  FLUTTER_CHANNEL: stable
+
+jobs:
+  quality:
+    name: Format, analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Generate Drift sources
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze Flutter project
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+  build-windows:
+    name: Build Windows release
+    needs: quality
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Enable Windows desktop
+        run: flutter config --enable-windows-desktop
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Ensure Windows platform files exist
+        shell: pwsh
+        run: |
+          if (
+            -not (Test-Path "windows/flutter/generated_plugin_registrant.cc") -or
+            -not (Test-Path "windows/flutter/ephemeral/cpp_client_wrapper/core_implementations.cc")
+          ) {
+            flutter create --platforms=windows .
+            flutter pub get
+          }
+
+      - name: Generate Drift sources
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Zip Windows release
+        shell: pwsh
+        run: |
+          Compress-Archive `
+            -Path build/windows/x64/runner/Release/* `
+            -DestinationPath coldroom-erp-pro-windows.zip `
+            -Force
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coldroom-erp-pro-windows
+          path: coldroom-erp-pro-windows.zip
+          retention-days: 7
+
+  build-android:
+    name: Build Android validation APK
+    needs: quality
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Generate Drift sources
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      # La CI produit un APK de validation signé avec la clé debug stable du SDK.
+      # Une version de production doit être construite avec la clé persistante
+      # du propriétaire via android/key.properties, jamais avec une clé jetable.
+      - name: Build Android validation APK
+        run: flutter build apk --debug --no-tree-shake-icons
+
+      - name: Upload Android validation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coldroom-erp-pro-android-validation
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7

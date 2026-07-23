@@ -1,0 +1,17 @@
+{
+  "produits": [
+    {"id": 9001, "code": "TEST-POULET", "nom": "Poulet congelé test", "categorie": "Volaille", "unite": "kg", "prixAchat": 1800, "prixVente": 2500, "stock": 120, "seuilAlerte": 20, "createdAt": "2026-06-01T08:00:00Z"},
+    {"id": 9002, "code": "TEST-POISSON", "nom": "Poisson fumé test", "categorie": "Poisson", "unite": "kg", "prixAchat": 3000, "prixVente": 4200, "stock": 70, "seuilAlerte": 15, "createdAt": "2026-06-01T08:00:00Z"}
+  ],
+  "clients": [
+    {"id": 9001, "nom": "Client test", "telephone": "+242 06 000 00 00", "adresse": "Brazzaville", "solde": 21000}
+  ],
+  "factures": [
+    {"id": 9001, "numero": "INV-TEST-001", "clientId": 9001, "clientNom": "Client test", "total": 25000, "paye": 25000, "remise": 0, "tva": 0, "statut": "payee", "modePaiement": "especes", "date": "2026-06-04T10:30:00Z"},
+    {"id": 9002, "numero": "INV-TEST-002", "clientId": 9001, "clientNom": "Client test", "total": 21000, "paye": 0, "remise": 0, "tva": 0, "statut": "credit", "date": "2026-06-05T14:00:00Z"}
+  ],
+  "lignesFacture": [
+    {"id": 9001, "factureId": 9001, "produitId": 9001, "produitNom": "Poulet congelé test", "quantite": 10, "prixUnitaire": 2500, "prixAchat": 1800, "total": 25000},
+    {"id": 9002, "factureId": 9002, "produitId": 9002, "produitNom": "Poisson fumé test", "quantite": 5, "prixUnitaire": 4200, "prixAchat": 3000, "total": 21000}
+  ]
+}

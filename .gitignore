@@ -1,0 +1,22 @@
+# Flutter and Dart generated files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+build/
+
+# Android local and generated files
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Le wrapper Gradle fait partie des sources reproductibles.
+!android/gradle/wrapper/gradle-wrapper.jar
+
+# Outils de contrôle versionnés et requis par la CI.
+!tool/
+!tool/front_contrast_audit.py
